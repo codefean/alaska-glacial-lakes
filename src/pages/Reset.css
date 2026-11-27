@@ -1,0 +1,30 @@
+/* Shared look for the map's floating buttons */
+.map-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--c-panel-border);
+  background: var(--c-panel);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.map-ctrl-btn:hover {
+  border-color: var(--c-accent);
+}
+
+.map-ctrl-btn:active {
+  transform: translateY(1px);
+}

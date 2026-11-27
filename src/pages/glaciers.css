@@ -1,0 +1,61 @@
+/* Glacier name card shown on hover (tap on phones) */
+
+.glacier-popup.mapboxgl-popup {
+  pointer-events: none !important;
+  z-index: 50 !important;
+}
+
+.glacier-popup,
+.glacier-popup * {
+  pointer-events: none !important;
+}
+
+.glacier-popup .mapboxgl-popup-content {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--c-text);
+}
+
+.glacier-popup .mapboxgl-popup-tip {
+  border-top-color: var(--c-panel) !important;
+}
+
+.glacier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+
+.glacier-card-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.glacier-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c-text);
+}
+
+/* Lake popups stay clickable above everything else */
+.mapboxgl-popup:not(.glacier-popup),
+.mapboxgl-popup:not(.glacier-popup) * {
+  pointer-events: auto !important;
+}
+
+/* While a lake popup is hovered, the map underneath ignores the pointer */
+.mapboxgl-map:has(.mapboxgl-popup:not(.glacier-popup):hover) .mapboxgl-canvas,
+.mapboxgl-map:has(.mapboxgl-popup:not(.glacier-popup):hover) .mapboxgl-canvas-container {
+  pointer-events: none !important;
+}

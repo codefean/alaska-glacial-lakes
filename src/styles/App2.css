@@ -1,0 +1,33 @@
+/* App shell layout */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--c-bg);
+}
+
+.main-content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content > * {
+  flex: 1 0 auto;
+}
+
+/* The map page fills the screen under the header, with no page scroll */
+.app-container.is-map-route {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-container.is-map-route .main-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}

@@ -1,0 +1,27 @@
+.cursor-readout {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--c-text-2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cursor-readout strong {
+  color: var(--c-muted);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+@media (max-width: 1100px) {
+  .cursor-readout {
+    display: none;
+  }
+}

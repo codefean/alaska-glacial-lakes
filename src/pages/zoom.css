@@ -1,0 +1,32 @@
+.zoom-controls {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--c-panel-border);
+  background: var(--c-panel);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: var(--shadow);
+}
+
+.zoom-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.zoom-button + .zoom-button {
+  border-top: 1px solid var(--c-panel-border);
+}
+
+.zoom-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}

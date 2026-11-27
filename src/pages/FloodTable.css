@@ -1,0 +1,231 @@
+.glacier-table-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.glacier-table-loading {
+  margin: 0;
+  padding: 32px 0;
+  color: var(--c-muted);
+}
+
+.glacier-table-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+}
+
+.glacier-table-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.25;
+}
+
+.glacier-table-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--c-muted);
+}
+
+.glacier-table-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+.glacier-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.glacier-table th {
+  position: sticky;
+  top: 0;
+  padding: 14px 18px;
+  background: var(--c-surface-2);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+
+.glacier-table td {
+  padding: 16px 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--c-text-2);
+  border-top: 1px solid var(--c-line);
+  vertical-align: top;
+  transition: background-color 0.2s ease;
+}
+
+.glacier-table td:first-child {
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.glacier-table tbody tr {
+  cursor: pointer;
+}
+
+.glacier-table tbody tr:hover td,
+.glacier-table tbody tr.is-expanded td {
+  background: rgba(111, 211, 232, 0.06);
+}
+
+.summary-cell {
+  max-width: 560px;
+  min-width: 260px;
+}
+
+.scrollable-summary {
+  max-height: 140px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.glacier-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(111, 211, 232, 0.5);
+  background: transparent;
+  color: var(--c-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.glacier-button:hover {
+  background: rgba(111, 211, 232, 0.12);
+  color: var(--c-accent-hover);
+}
+
+/* ---------- Phone: each lake becomes a card ---------- */
+@media (max-width: 760px) {
+  .glacier-table-container {
+    overflow: visible;
+  }
+
+  .glacier-table,
+  .glacier-table tbody,
+  .glacier-table tr,
+  .glacier-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .glacier-table {
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .glacier-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .glacier-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .glacier-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding: 18px;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    background: var(--c-surface);
+  }
+
+  .glacier-table tbody tr:hover td,
+  .glacier-table tbody tr.is-expanded td {
+    background: transparent;
+  }
+
+  .glacier-table td {
+    padding: 8px 0;
+    border-top: 0;
+    font-size: 15px;
+  }
+
+  .glacier-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  /* Lake name as the card title */
+  .glacier-table td:first-child {
+    padding-top: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+  }
+
+  .glacier-table td:first-child::before {
+    display: none;
+  }
+
+  /* Link buttons sit side by side at the bottom of the card */
+  .glacier-table td[data-label="Reference"],
+  .glacier-table td[data-label="View"] {
+    width: auto;
+    order: 10;
+    padding-top: 12px;
+  }
+
+  .glacier-table td[data-label="Reference"]::before,
+  .glacier-table td[data-label="View"]::before {
+    display: none;
+  }
+
+  .summary-cell {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .scrollable-summary {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .glacier-button {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+}

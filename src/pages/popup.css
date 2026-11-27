@@ -1,0 +1,103 @@
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+.glof-mapbox-popup.mapboxgl-popup {
+  max-width: 280px !important;
+  z-index: 100 !important;
+  font-family: var(--font-body);
+}
+
+.glof-mapbox-popup .mapboxgl-popup-content {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--c-text);
+  box-shadow: var(--shadow);
+}
+
+.glof-mapbox-popup .mapboxgl-popup-content h4 {
+  margin: 0 28px 8px 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.glof-mapbox-popup .mapboxgl-popup-content p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--c-text-2);
+}
+
+.glof-mapbox-popup .mapboxgl-popup-content p strong {
+  color: var(--c-muted);
+  font-weight: 600;
+}
+
+.glof-mapbox-popup .mapboxgl-popup-content em {
+  color: var(--c-predicted);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.glof-mapbox-popup .mapboxgl-popup-tip {
+  border-top-color: var(--c-panel) !important;
+  border-bottom-color: var(--c-panel) !important;
+}
+
+.glof-mapbox-popup .mapboxgl-popup-close-button {
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 0 !important;
+  border-radius: var(--radius-sm);
+  color: var(--c-text);
+  font-size: 20px;
+  line-height: 1;
+  outline: none;
+}
+
+.glof-mapbox-popup .mapboxgl-popup-close-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.glof-mapbox-popup .mapboxgl-popup-content a {
+  color: var(--c-accent);
+}
+
+.glof-button-wrapper {
+  display: flex;
+  margin-top: 12px;
+}
+
+.glof-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background: var(--c-accent);
+  color: var(--c-accent-ink) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease;
+}
+
+.glof-button:hover {
+  background: var(--c-accent-hover);
+}
+
+.glof-mapbox-popup--hover {
+  pointer-events: none;
+}
+
+.glof-mapbox-popup--locked {
+  pointer-events: auto;
+}
