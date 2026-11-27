@@ -7,64 +7,71 @@ import FEATURED_LAKES from "./featuredLakes";
 
 mapboxgl.accessToken = MAPBOX_TOKEN;
 
-export default function Topographic3DTerrainMap() {
-  const mapContainer = useRef(null);
-  const animationRef = useRef(null);
-  const wrapperRef = useRef(null);
-  const mapRef = useRef(null);
+const SWITCH_EVERY_MS = 20000; // move to another lake every 20 s
+const FRAME_MS = 33; // ~30 fps is plenty for a slow orbit
+const ORBIT_RADIUS = 0.01; // degrees
+const ORBIT_SPEED = 10000; // larger = slower
 
-  const [paused] = useState(false);
+const randomOtherIndex = (current) => {
+  if (FEATURED_LAKES.length < 2) return current;
+  let next = current;
+  while (next === current) next = Math.floor(Math.random() * FEATURED_LAKES.length);
+  return next;
+};
+
+/**
+ * Slowly orbiting 3D view of a featured lake (home page).
+ * To keep the page light it only creates the map once it scrolls into view,
+ * pauses the orbit whenever it is off screen or the tab is hidden, and moves
+ * between lakes without rebuilding the map.
+ */
+export default function Topographic3DTerrainMap() {
+  const wrapperRef = useRef(null);
+  const containerRef = useRef(null);
+  const mapRef = useRef(null);
+  const centerRef = useRef(FEATURED_LAKES[0].orbitCenter);
+  const visibleRef = useRef(false);
+
+  const [inView, setInView] = useState(false);
+  const [lakeIndex, setLakeIndex] = useState(() => Math.floor(Math.random() * FEATURED_LAKES.length));
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const lakes = FEATURED_LAKES;
-
-  const [lakeIndex, setLakeIndex] = useState(0);
-  const [intervalMs] = useState(20000);
-  const [location, setLocation] = useState({
-    orbitCenter: lakes[0].orbitCenter,
-  });
-
+  // Track whether the model is on screen
   useEffect(() => {
-    const interval = setInterval(() => {
-      setLakeIndex((prev) => {
-        let nextIndex = prev;
-        while (nextIndex === prev) {
-          nextIndex = Math.floor(Math.random() * lakes.length);
-        }
-        setLocation({ orbitCenter: lakes[nextIndex].orbitCenter });
-        return nextIndex;
-      });
-    }, intervalMs);
+    const el = wrapperRef.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) setInView(true);
+      },
+      { rootMargin: "200px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-    return () => clearInterval(interval);
-  }, [lakes, intervalMs]);
-
+  // Create the map once, the first time it comes into view
   useEffect(() => {
-    const { orbitCenter } = location;
-    const initialZoom = window.innerWidth < 915 ? 12.2 : 12.7;
+    if (!inView || mapRef.current || !containerRef.current || !MAPBOX_TOKEN) return undefined;
 
-    if (mapRef.current) {
-      mapRef.current.remove();
-      mapRef.current = null;
-    }
-    if (animationRef.current) {
-      cancelAnimationFrame(animationRef.current);
-      animationRef.current = null;
-    }
+    const start = FEATURED_LAKES[lakeIndex].orbitCenter;
+    centerRef.current = start;
 
     const map = new mapboxgl.Map({
-      container: mapContainer.current,
+      container: containerRef.current,
       style: "mapbox://styles/mapbox/satellite-streets-v12",
-      center: orbitCenter,
-      zoom: initialZoom,
+      center: start,
+      zoom: 13,
       pitch: 60,
       bearing: 0,
+      interactive: false,
       antialias: true,
-
-      accessToken: MAPBOX_TOKEN,
     });
-
     mapRef.current = map;
+
+    let rafId = 0;
+    let last = 0;
 
     map.on("load", () => {
       if (!map.getSource("mapbox-dem")) {
@@ -75,15 +82,7 @@ export default function Topographic3DTerrainMap() {
           maxzoom: 12,
         });
       }
-
       map.setTerrain({ source: "mapbox-dem", exaggeration: 0.9 });
-
-      map.setLight({
-        anchor: "map",
-        color: "white",
-        intensity: 0.4,
-      });
-
       map.setFog({
         color: "rgb(186, 210, 235)",
         "high-color": "rgb(36, 92, 223)",
@@ -93,78 +92,78 @@ export default function Topographic3DTerrainMap() {
         "star-intensity": 0.15,
       });
 
-      let angle = 0;
-      const speedFactor = 10000;
-
-      function animateCamera(timestamp) {
-        if (!paused) {
-          angle = timestamp / speedFactor;
-          const radius = 0.01;
-          const lng = orbitCenter[0] + radius * Math.cos(angle);
-          const lat = orbitCenter[1] + radius * Math.sin(angle);
-
-          map.setCenter([lng, lat]);
-          map.setBearing((angle * 180) / Math.PI);
-          map.setZoom(13);
-        }
-        animationRef.current = requestAnimationFrame(animateCamera);
-      }
-
-      animationRef.current = requestAnimationFrame(animateCamera);
+      const tick = (t) => {
+        rafId = requestAnimationFrame(tick);
+        if (!visibleRef.current || document.hidden || t - last < FRAME_MS) return;
+        last = t;
+        const angle = t / ORBIT_SPEED;
+        const [cx, cy] = centerRef.current;
+        map.jumpTo({
+          center: [cx + ORBIT_RADIUS * Math.cos(angle), cy + ORBIT_RADIUS * Math.sin(angle)],
+          bearing: (angle * 180) / Math.PI,
+        });
+      };
+      rafId = requestAnimationFrame(tick);
     });
 
+    const resizeObserver = new ResizeObserver(() => map.resize());
+    resizeObserver.observe(containerRef.current);
+
     return () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
-      animationRef.current = null;
-
-      if (mapRef.current) {
-        mapRef.current.remove();
-        mapRef.current = null;
-      }
+      cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      map.remove();
+      mapRef.current = null;
     };
-  }, [paused, location]);
+    // lakeIndex is only the starting lake; later switches move the same map
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView]);
 
-  function toggleFullscreen() {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-
-    if (!document.fullscreenElement) {
-      if (wrapper.requestFullscreen) {
-        wrapper.requestFullscreen();
-      } else if (wrapper.webkitRequestFullscreen) {
-        wrapper.webkitRequestFullscreen();
-      }
-      setIsFullscreen(true);
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
-      } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen();
-      }
-      setIsFullscreen(false);
-    }
-  }
+  // Every 20 s, move the orbit to another lake (only while on screen)
+  useEffect(() => {
+    if (!inView) return undefined;
+    const id = setInterval(() => {
+      if (!visibleRef.current || document.hidden) return;
+      setLakeIndex((i) => randomOtherIndex(i));
+    }, SWITCH_EVERY_MS);
+    return () => clearInterval(id);
+  }, [inView]);
 
   useEffect(() => {
-    const handleResize = () => {
-      setTimeout(() => {
-        mapRef.current?.resize();
-      }, 300);
+    centerRef.current = FEATURED_LAKES[lakeIndex].orbitCenter;
+  }, [lakeIndex]);
+
+  const toggleFullscreen = () => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+    if (!document.fullscreenElement) {
+      (wrapper.requestFullscreen || wrapper.webkitRequestFullscreen)?.call(wrapper);
+      setIsFullscreen(true);
+    } else {
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+      setIsFullscreen(false);
+    }
+  };
+
+  useEffect(() => {
+    const onChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+      setTimeout(() => mapRef.current?.resize(), 300);
     };
-    document.addEventListener("fullscreenchange", handleResize);
-    return () => document.removeEventListener("fullscreenchange", handleResize);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
   return (
     <div className="map-wrapper-2" ref={wrapperRef}>
-      <div ref={mapContainer} className="map-container-2" />
+      <div ref={containerRef} className="map-container-2" />
 
       <div className="data-box">
-        <p>{lakes[lakeIndex].name}</p>
+        <p>{FEATURED_LAKES[lakeIndex].name}</p>
       </div>
 
-      <button className="fullscreen-btn" onClick={toggleFullscreen}>
-        {isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+      <button type="button" className="fullscreen-btn" onClick={toggleFullscreen}>
+        {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
       </button>
     </div>
   );

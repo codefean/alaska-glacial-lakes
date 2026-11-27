@@ -11,7 +11,7 @@ const cardData = [
   {
     title: "Glacial Lake Map",
     link: "/map",
-    image: `${PUBLIC}/images/flood-map.png`,
+    image: `${PUBLIC}/images/flood-map.jpg`,
     description: "Known and predicted locations of glacial lake outburst floods.",
     cta: "Open map",
   },
@@ -80,7 +80,7 @@ const Home = () => {
     <div className="home">
       {/* ---------- Hero ---------- */}
       <section className="home-hero">
-        <HeroLakeMap lake={heroLake} fallbackSrc={`${PUBLIC}/images/flood-map.png`} />
+        <HeroLakeMap lake={heroLake} fallbackSrc={`${PUBLIC}/images/flood-map.jpg`} />
         <div className="home-hero-shade" aria-hidden="true" />
         <div className="home-hero-fade" aria-hidden="true" />
 
