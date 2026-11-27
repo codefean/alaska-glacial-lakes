@@ -5,7 +5,8 @@
 
 .main-nav-list {
   list-style: none;
-  padding-left: calc(clamp(12px, 2vw, 24px) - 14px) !important;
+  /* first link's text lines up with the logo and page content */
+  padding-left: calc(var(--gutter) - 14px) !important;
   margin-top: 0;
   margin-bottom: 0;
   display: flex;

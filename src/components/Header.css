@@ -4,12 +4,7 @@
   flex: none;
 }
 
-/* Header and nav run close to the page edges (content below keeps its centred width) */
-.site-header .container {
-  max-width: none;
-  padding-left: clamp(12px, 2vw, 24px);
-  padding-right: clamp(12px, 2vw, 24px);
-}
+/* Header and nav use the same container and side margin as the page content */
 
 .header-top {
   background: var(--c-bg-deep);
