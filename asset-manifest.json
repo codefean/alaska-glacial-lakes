@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/alaska-glacial-lakes/static/css/main.e74acd44.css",
+    "main.css": "/alaska-glacial-lakes/static/css/main.deb61827.css",
     "main.js": "/alaska-glacial-lakes/static/js/main.66219e2e.js",
     "index.html": "/alaska-glacial-lakes/index.html",
-    "main.e74acd44.css.map": "/alaska-glacial-lakes/static/css/main.e74acd44.css.map",
+    "main.deb61827.css.map": "/alaska-glacial-lakes/static/css/main.deb61827.css.map",
     "main.66219e2e.js.map": "/alaska-glacial-lakes/static/js/main.66219e2e.js.map"
   },
   "entrypoints": [
-    "static/css/main.e74acd44.css",
+    "static/css/main.deb61827.css",
     "static/js/main.66219e2e.js"
   ]
 }
