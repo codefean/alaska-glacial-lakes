@@ -80,7 +80,7 @@ const Home = () => {
     <div className="home">
       {/* ---------- Hero ---------- */}
       <section className="home-hero">
-        <HeroLakeMap lake={heroLake} fallbackSrc={`${PUBLIC}/images/flood-map.jpg`} />
+        <HeroLakeMap lake={heroLake} />
         <div className="home-hero-shade" aria-hidden="true" />
         <div className="home-hero-fade" aria-hidden="true" />
 
